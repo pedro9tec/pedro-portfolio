@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pedro Vinicius de Oliveira Bastos | Portfólio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background-attachment: fixed;
+    color: #333;
+    line-height: 1.6;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Animação de fundo */
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Header com animação */
+header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    text-align: center;
+    padding: 60px 20px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: moveBackground 20s linear infinite;
+}
+
+@keyframes moveBackground {
+    0% {
+        transform: translate(0, 0);
+    }
+    100% {
+        transform: translate(50px, 50px);
+    }
+}
+
+header h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    animation: slideDown 0.8s ease-out;
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+header p {
+    font-size: 1.2rem;
+    animation: slideUp 0.8s ease-out 0.2s both;
+    position: relative;
+    z-index: 1;
+    letter-spacing: 1px;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 30px;
+}
+
+section {
+    background: white;
+    margin-bottom: 30px;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    animation: fadeInUp 0.8s ease-out both;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+section:nth-child(1) { animation-delay: 0.1s; }
+section:nth-child(2) { animation-delay: 0.2s; }
+section:nth-child(3) { animation-delay: 0.3s; }
+section:nth-child(4) { animation-delay: 0.4s; }
+section:nth-child(5) { animation-delay: 0.5s; }
+section:nth-child(6) { animation-delay: 0.6s; }
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.25);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+h2 {
+    color: #667eea;
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    border-radius: 2px;
+    animation: expandWidth 0.6s ease-out;
+}
+
+@keyframes expandWidth {
+    from {
+        width: 0;
+    }
+    to {
+        width: 60px;
+    }
+}
+
+ul {
+    padding-left: 20px;
+}
+
+li {
+    margin-bottom: 12px;
+    animation: fadeInLeft 0.6s ease-out both;
+}
+
+li:nth-child(1) { animation-delay: 0.1s; }
+li:nth-child(2) { animation-delay: 0.2s; }
+li:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes fadeInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+li::marker {
+    color: #667eea;
+    font-weight: bold;
+}
+
+.skills {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.skill {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 18px;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    animation: scaleIn 0.5s ease-out both;
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.skill::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.2);
+    transition: left 0.4s ease;
+}
+
+.skill:hover::before {
+    left: 100%;
+}
+
+.skill:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+}
+
+.skill:nth-child(1) { animation-delay: 0.1s; }
+.skill:nth-child(2) { animation-delay: 0.15s; }
+.skill:nth-child(3) { animation-delay: 0.2s; }
+.skill:nth-child(4) { animation-delay: 0.25s; }
+.skill:nth-child(5) { animation-delay: 0.3s; }
+.skill:nth-child(6) { animation-delay: 0.35s; }
+.skill:nth-child(7) { animation-delay: 0.4s; }
+.skill:nth-child(8) { animation-delay: 0.45s; }
+.skill:nth-child(9) { animation-delay: 0.5s; }
+.skill:nth-child(10) { animation-delay: 0.55s; }
+.skill:nth-child(11) { animation-delay: 0.6s; }
+.skill:nth-child(12) { animation-delay: 0.65s; }
+
+/* Contato Section */
+.contact-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.contact-item {
+    padding: 20px;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    animation: fadeInUp 0.6s ease-out both;
+}
+
+.contact-item:nth-child(1) { animation-delay: 0.1s; }
+.contact-item:nth-child(2) { animation-delay: 0.2s; }
+.contact-item:nth-child(3) { animation-delay: 0.3s; }
+
+.contact-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+}
+
+.contact-item strong {
+    color: #667eea;
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.contact-item p {
+    color: #555;
+    font-size: 1.1rem;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 30px 20px;
+    margin-top: 60px;
+    box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.15);
+    position: relative;
+    overflow: hidden;
+}
+
+footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+footer p {
+    position: relative;
+    z-index: 1;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2rem;
+    }
+
+    header p {
+        font-size: 1rem;
+    }
+
+    .container {
+        padding: 15px;
+    }
+
+    section {
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    .skills {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 10px;
+    }
+
+    .skill {
+        padding: 12px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Scroll animation */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+section {
+    animation: fadeInUp 0.8s ease-out both, float 3s ease-in-out infinite;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>👨‍💻 Pedro Vinicius</h1>
+    <p>Desenvolvedor Full Stack | Análise e Desenvolvimento de Sistemas</p>
+</header>
+
+<div class="container">
+
+<section>
+    <h2>🎯 Sobre Mim</h2>
+    <p>
+        Sou um desenvolvedor apaixonado por tecnologia com 19 anos, buscando contribuir com minhas habilidades 
+        em programação e desenvolvimento web. Tenho dedicação, comprometimento e facilidade de aprendizado para 
+        resolver problemas complexos e criar soluções inovadoras.
+    </p>
+</section>
+
+<section>
+    <h2>📞 Contato</h2>
+    <div class="contact-info">
+        <div class="contact-item">
+            <strong>📍 Localização</strong>
+            <p>Joaquim Nabuco - PE</p>
+        </div>
+        <div class="contact-item">
+            <strong>📱 Telefone</strong>
+            <p>(81) 98901-4486</p>
+        </div>
+        <div class="contact-item">
+            <strong>✉️ Email</strong>
+            <p>Pedro9tec@gmail.com</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2>🎓 Formação Acadêmica</h2>
+    <ul>
+        <li><strong>Análise e Desenvolvimento de Sistemas (ADS)</strong> – Cursando</li>
+        <li><strong>Técnico em Desenvolvimento de Sistemas</strong> – Concluído</li>
+    </ul>
+</section>
+
+<section>
+    <h2>💡 Competências</h2>
+
+    <div class="skills">
+        <div class="skill">🎤 Atendimento</div>
+        <div class="skill">💻 Informática Avançada</div>
+        <div class="skill">📊 Pacote Office</div>
+        <div class="skill">🌐 Desenvolvimento Web</div>
+        <div class="skill">⚙️ Programação</div>
+        <div class="skill">🛠️ Sistemas</div>
+        <div class="skill">📈 Análise de Dados</div>
+        <div class="skill">🔧 Manutenção</div>
+        <div class="skill">👥 Trabalho em Equipe</div>
+        <div class="skill">🗣️ Comunicação</div>
+        <div class="skill">📚 Aprendizado</div>
+        <div class="skill">✅ Responsabilidade</div>
+    </div>
+
+</section>
+
+<section>
+    <h2>🌍 Idiomas</h2>
+    <ul>
+        <li><strong>Português</strong> – Nativo 🇧🇷</li>
+        <li><strong>Inglês</strong> – Básico 🇺🇸</li>
+        <li><strong>Espanhol</strong> – Avançado 🇪🇸</li>
+    </ul>
+</section>
+
+<section>
+    <h2>🚀 Objetivo Profissional</h2>
+    <p>
+        Atuar na área de Tecnologia da Informação, contribuindo para o desenvolvimento de soluções tecnológicas 
+        inovadoras e eficientes. Busco aprimorar meus conhecimentos continuamente, crescer profissionalmente 
+        e fazer parte de uma equipe onde possa agregar valor e impacto positivo.
+    </p>
+</section>
+
+</div>
+
+<footer>
+    <p>© 2026 Pedro Vinicius de Oliveira Bastos | Todos os direitos reservados ✨</p>
+</footer>
+
+</body>
+</html>
